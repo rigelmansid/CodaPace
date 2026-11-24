@@ -123,3 +123,11 @@
 - 选择：B。会话改动先暂存（`StagedSessionTokenStore`），身份校验通过才提交；票（对象 + 序号）收进 `InFlightGate`，刷新和测试连接共用，`RefreshGate` 改回委托它。AGENTS.md 不变量 2 改为「不显示、不入库、不通知、不写会话」，并写明提交和收尾认票、不认对象。
 - 理由：两处都是同一条规则漏了一角。只修用法，下一个副作用、下一个用这道门的地方还会再漏（不变量 5）。
 - 影响：AGENTS.md 不变量 2、project-notes §1.1 第 2 条。以后在刷新流程里加任何落盘的副作用，都要等提交前的校验通过。
+
+### D-11 系统文件从 docs/ 迁到 sys/（2026-11-24，用户决定）
+
+- 背景：agent-system D-81 把 project-notes、decisions、pitfalls 的位置改为 `sys/`；本项目是在那之前接入的，三份还在 `docs/`。
+- 选项：A 留在 `docs/`，照旧可用 / B 迁到 `sys/`，与其他项目一致
+- 选择：B。三份用 `git mv` 移到 `sys/`；`log.md`、两份 backlog、`images/` 留在 `docs/`。
+- 理由：用户同意 `/adopt` 的迁移方案；位置统一后，各命令不必再兼容旧位置。
+- 影响：AGENTS.md 开头的文档索引和「文档」一节、`docs/log.md` 开头、project-notes 的文件表、`UpdateChecker.swift` 文件头注释改指 `sys/`。本文件 D-1、D-6 里写的 `docs/...` 是当时的历史记录，不改。

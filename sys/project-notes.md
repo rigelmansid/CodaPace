@@ -1,25 +1,24 @@
 # CodaPace 开发与维护记录
 
-最后更新：2026-11-10。
+最后更新：2026-11-24。
 
 工作规则（命令、风格、不变量、发版）在 [AGENTS.md](../AGENTS.md)。决策见 [decisions.md](decisions.md)（D-n），
-踩过的坑见 [pitfalls.md](pitfalls.md)（坑 n），阶段记录与验证记录见 [log.md](log.md)。
+踩过的坑见 [pitfalls.md](pitfalls.md)（坑 n），阶段记录与验证记录见 [log.md](../docs/log.md)。
 逐条改动的缘由在两份 backlog（OPT-n、EXT-n），见 §7。
 
 ## Handoff
 
-Updated: 2026-11-10 11:10
-- Task: 无，上一个工作单元：修第三轮审查（OPT-031…038）、发布 v2.4、本机从 2.2 升级到 2.4
-- Stopped at: `a279c15`、`8645e89`、`d793c8c` 已推送（此前未推的 `20d1b74` 一并推上）；本次 /wrap 的
-  文档改动也已提交推送，origin 与本地同步
-- Decisions: D-10（agent 选择）
-- Waiting on user: 实机看 v2.4（面板数字正常、钥匙串授权框选「始终允许」）；D-10 待确认
-- Next: 按 §5「待执行」：1. 实机过第三轮验证缺口（OPT-031 / 033 / 034）和 v2.4 更新提醒（发版第 5 步）
-  2. 重拍 `settings.png`、`popover.png`（OPT-030），替换前给用户看 3. 实机确认第 6 批界面改动
-  4. 想接着看 cc-switch 识别服务商：还没看 `UsageScriptModal.tsx`（临时克隆已删，要重新克隆到 `temp/`）
-- Don't repeat: 钥匙串覆盖别改回先删再加或原地更新（OPT-031）；日历边界别再用 `Calendar.nextDate`（坑 14）；
-  批量跑用 `xargs -0 -n 1` 加脚本，不用 `-I`（坑 15）；不建 `.git/privacy-patterns`（D-9）；
-  `cumulativeTokens`、`usageHistory` 按 D-3 保留；cc-switch 官方订阅是未公开接口，别当稳定 API 照搬
+Updated: 2026-11-24 09:30
+- Task: 无，上一个工作单元：/adopt 把 project-notes、decisions、pitfalls 从 `docs/` 迁到 `sys/`，并清理不入库的旧文件
+- Stopped at: 迁移已提交（`Move the agent notes from docs/ to sys/`），**未推送**；清掉的约 737M 在废纸篓
+  `CodaPace-cleanup-2026-11-24`（旧审查备份的构建缓存、v2.0 zip、2.0–2.3 发版说明、`160.jpg`、`temp/scratch` 草稿、`.DS_Store`）
+- Decisions: D-11；D-10（agent 选择）仍待确认
+- Waiting on user: 是否推送；确认后清空废纸篓；实机看 v2.4、D-10 确认（同上次）
+- Next: 1. 用户同意后推送 2. 按 §5「待执行」：实机过 OPT-031 / 033 / 034 验证缺口和
+  v2.4 更新提醒（发版第 5 步） 3. 重拍 `settings.png`、`popover.png`（OPT-030），替换前给用户看 4. 实机确认第 6 批界面改动
+- Don't repeat: 别再重新接入或迁移（已在 `sys/`）；D-1、D-6 里的 `docs/...` 是历史记录，别改；OPT-004 的坏链接按过时点
+  说明不改；不建 `.git/privacy-patterns`（D-9）；钥匙串覆盖别改回先删再加（OPT-031）；日历边界别用 `Calendar.nextDate`（坑 14）；
+  批量跑用 `xargs -0 -n 1`，不用 `-I`（坑 15）
 
 ## 项目概况
 
@@ -31,7 +30,8 @@ Updated: 2026-11-10 11:10
 Sources/Core/     纯逻辑，SwiftPM 暴露，全部可单测
 Sources/App/      SwiftUI 视图、菜单栏绘制、偏好、通知、钥匙串
 Tests/CoreTests/  自建的极简测试框架（CLT 无 XCTest），用例需在 TestRegistry.swift 显式登记
-docs/             本文件、决策、坑、记录 + 两份 backlog
+sys/              本文件、决策、坑（D-11）
+docs/             阶段与验证记录、两份 backlog、README 截图
 Scripts/          图标生成器，平时不用动
 ```
 
@@ -43,12 +43,12 @@ Scripts/          图标生成器，平时不用动
 |---|---|
 | [README.md](../README.md)、[README.zh-CN.md](../README.zh-CN.md) | 面向使用者的入口，中英两份同步改 |
 | [AGENTS.md](../AGENTS.md) | agent 与维护者的工作规则 |
-| `docs/project-notes.md` | 本文 |
-| [docs/decisions.md](decisions.md) | 跨条目决策 D-n（2026-10-03 起） |
-| [docs/pitfalls.md](pitfalls.md) | 踩过的坑 |
-| [docs/log.md](log.md) | 阶段记录与验证记录 |
-| [docs/optimization-backlog.zh-CN.md](optimization-backlog.zh-CN.md) | 缺陷 OPT-n，每条带修复记录 |
-| [docs/provider-and-chart-backlog.zh-CN.md](provider-and-chart-backlog.zh-CN.md) | 供应商与图表扩展 EXT-n，每条带修复记录 |
+| `sys/project-notes.md` | 本文 |
+| [sys/decisions.md](decisions.md) | 跨条目决策 D-n（2026-10-03 起） |
+| [sys/pitfalls.md](pitfalls.md) | 踩过的坑 |
+| [docs/log.md](../docs/log.md) | 阶段记录与验证记录 |
+| [docs/optimization-backlog.zh-CN.md](../docs/optimization-backlog.zh-CN.md) | 缺陷 OPT-n，每条带修复记录 |
+| [docs/provider-and-chart-backlog.zh-CN.md](../docs/provider-and-chart-backlog.zh-CN.md) | 供应商与图表扩展 EXT-n，每条带修复记录 |
 | `docs/images/` | README 截图 |
 | `build.sh`、`Scripts/make-icon.swift` | 构建脚本、图标生成器 |
 | `private-notes.md`（不入库） | 真实地址、用户名、个人配置 |
@@ -66,7 +66,7 @@ Scripts/          图标生成器，平时不用动
 
 ### 验证现状（实测基线）
 
-下表的检查结果是 2026-09-30 的（历史记录，见 [log.md](log.md)），前四行 2026-11-10 重新跑过（构建产物是发布 v2.4 时核对的）。若对不上，说明环境或代码有变，先查这里：
+下表的检查结果是 2026-09-30 的（历史记录，见 [log.md](../docs/log.md)），前四行 2026-11-10 重新跑过（构建产物是发布 v2.4 时核对的）。若对不上，说明环境或代码有变，先查这里：
 
 | 项目 | 结果 |
 |---|---|

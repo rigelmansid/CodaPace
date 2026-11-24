@@ -3,9 +3,9 @@
 写给 AI 编程助手和维护者的工作规则。Claude Code 和 Codex 都直接读本文件；不要新建 `CLAUDE.md` 或
 `CLAUDE.local.md`，有了它们 Claude Code 就不再读本文件。
 
-本文件只写**怎么做**。项目内容在 `docs/`：
-[project-notes.md](docs/project-notes.md)（Handoff、现状、架构、待办、规划；下文 § 指它的章节）、
-[decisions.md](docs/decisions.md)（D-n）、[pitfalls.md](docs/pitfalls.md)（坑 n）、
+本文件只写**怎么做**。项目内容在 `sys/` 和 `docs/`：`sys/` 下是
+[project-notes.md](sys/project-notes.md)（Handoff、现状、架构、待办、规划；下文 § 指它的章节）、
+[decisions.md](sys/decisions.md)（D-n）、[pitfalls.md](sys/pitfalls.md)（坑 n）；`docs/` 下是
 [log.md](docs/log.md)（阶段记录与验证记录），以及逐条记录改动缘由的两份 backlog：
 [optimization-backlog.zh-CN.md](docs/optimization-backlog.zh-CN.md)（OPT-n）、
 [provider-and-chart-backlog.zh-CN.md](docs/provider-and-chart-backlog.zh-CN.md)（EXT-n）。
@@ -128,7 +128,7 @@ swiftc -typecheck -swift-version 5 -target arm64-apple-macos13.0 \
 ## 文档
 
 - 完成一条 OPT / EXT 后，在该条末尾写「修复记录」：改法、取舍、**未做的部分及理由**。
-- 跨条目的决策、用户拍板的事记进 `docs/decisions.md`（D-n），当场记。
+- 跨条目的决策、用户拍板的事记进 `sys/decisions.md`（D-n），当场记。
 - 收尾（`/wrap`）时另外在 `docs/log.md` 追加记录。
 - 新发现的文档过时点记在 project-notes 的「已知的文档过时点」。
 - 文档语言：中文，全角标点。README 中英两份同步改。
