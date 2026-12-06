@@ -130,4 +130,4 @@
 - 选项：A 留在 `docs/`，照旧可用 / B 迁到 `sys/`，与其他项目一致
 - 选择：B。三份用 `git mv` 移到 `sys/`；`log.md`、两份 backlog、`images/` 留在 `docs/`。
 - 理由：用户同意 `/adopt` 的迁移方案；位置统一后，各命令不必再兼容旧位置。
-- 影响：AGENTS.md 开头的文档索引和「文档」一节、`docs/log.md` 开头、project-notes 的文件表、`UpdateChecker.swift` 文件头注释改指 `sys/`。本文件 D-1、D-6 里写的 `docs/...` 是当时的历史记录，不改。
+- 影响：AGENTS.md 开头的文档索引、`docs/log.md` 开头、project-notes 的文件表改指 `sys/`。源码注释和 AGENTS.md 正文引用这三份时只写文件名或「project-notes §n」，不带目录，以后再搬不用改代码（2026-12-06 /simplify 时补，agent 选择，待用户确认）。本文件 D-1、D-6 里写的 `docs/...` 是当时的历史记录，不改。

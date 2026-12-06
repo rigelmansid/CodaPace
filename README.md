@@ -331,7 +331,8 @@ Sources/Core/    pure logic — no AppKit, no SwiftUI, covered by the unit tests
 Sources/App/     SwiftUI views, menu bar rendering, networking, notifications, Keychain
 Tests/CoreTests/ test harness and cases
 Scripts/         icon generator
-docs/            project notes and design backlogs (Chinese)
+sys/             project notes, decisions, pitfalls (Chinese)
+docs/            dev log and design backlogs (Chinese)
 ```
 
 `Package.swift` exposes only `Sources/Core`, so the logic can be tested without the UI. `build.sh`

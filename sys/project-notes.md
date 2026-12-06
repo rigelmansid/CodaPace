@@ -1,6 +1,6 @@
 # CodaPace 开发与维护记录
 
-最后更新：2026-11-24。
+最后更新：2026-12-06。
 
 工作规则（命令、风格、不变量、发版）在 [AGENTS.md](../AGENTS.md)。决策见 [decisions.md](decisions.md)（D-n），
 踩过的坑见 [pitfalls.md](pitfalls.md)（坑 n），阶段记录与验证记录见 [log.md](../docs/log.md)。
@@ -8,16 +8,16 @@
 
 ## Handoff
 
-Updated: 2026-11-24 09:30
-- Task: 无，上一个工作单元：/adopt 把 project-notes、decisions、pitfalls 从 `docs/` 迁到 `sys/`，并清理不入库的旧文件
-- Stopped at: 迁移已提交（`Move the agent notes from docs/ to sys/`），**未推送**；清掉的约 737M 在废纸篓
-  `CodaPace-cleanup-2026-11-24`（旧审查备份的构建缓存、v2.0 zip、2.0–2.3 发版说明、`160.jpg`、`temp/scratch` 草稿、`.DS_Store`）
-- Decisions: D-11；D-10（agent 选择）仍待确认
-- Waiting on user: 是否推送；确认后清空废纸篓；实机看 v2.4、D-10 确认（同上次）
-- Next: 1. 用户同意后推送 2. 按 §5「待执行」：实机过 OPT-031 / 033 / 034 验证缺口和
-  v2.4 更新提醒（发版第 5 步） 3. 重拍 `settings.png`、`popover.png`（OPT-030），替换前给用户看 4. 实机确认第 6 批界面改动
-- Don't repeat: 别再重新接入或迁移（已在 `sys/`）；D-1、D-6 里的 `docs/...` 是历史记录，别改；OPT-004 的坏链接按过时点
-  说明不改；不建 `.git/privacy-patterns`（D-9）；钥匙串覆盖别改回先删再加（OPT-031）；日历边界别用 `Calendar.nextDate`（坑 14）；
+Updated: 2026-12-06 23:35
+- Task: 无，上一个工作单元：对迁移提交 `48f5b91` 跑 /simplify，按审查意见做了 6 个文件的小清理
+- Stopped at: 清理改动另提交一次，与 `48f5b91` 一起推送（用户要求），origin 与本地同步；
+  废纸篓 `CodaPace-cleanup-2026-11-24`（约 737M）未清空
+- Decisions: D-11（12-06 补的「注释不写目录」是 agent 选择，待确认）；D-10 待确认
+- Waiting on user: 是否清空废纸篓；实机看 v2.4
+- Next: 1. 按 §5「待执行」：实机过 OPT-031 / 033 / 034 验证缺口和 v2.4 更新提醒（发版第 5 步）
+  2. 重拍 `settings.png`、`popover.png`（OPT-030），替换前给用户看 3. 实机确认第 6 批界面改动
+- Don't repeat: 别再迁移或重跑 /simplify（已做）；D-1、D-6 的 `docs/...` 和 OPT-004 坏链接不改；源码注释引用文档别带目录（D-11）；
+  不建 `.git/privacy-patterns`（D-9）；钥匙串覆盖别改回先删再加（OPT-031）；日历边界别用 `Calendar.nextDate`（坑 14）；
   批量跑用 `xargs -0 -n 1`，不用 `-I`（坑 15）
 
 ## 项目概况

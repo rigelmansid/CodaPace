@@ -128,7 +128,7 @@ swiftc -typecheck -swift-version 5 -target arm64-apple-macos13.0 \
 ## 文档
 
 - 完成一条 OPT / EXT 后，在该条末尾写「修复记录」：改法、取舍、**未做的部分及理由**。
-- 跨条目的决策、用户拍板的事记进 `sys/decisions.md`（D-n），当场记。
+- 跨条目的决策、用户拍板的事记进 decisions.md（D-n），当场记。
 - 收尾（`/wrap`）时另外在 `docs/log.md` 追加记录。
 - 新发现的文档过时点记在 project-notes 的「已知的文档过时点」。
 - 文档语言：中文，全角标点。README 中英两份同步改。
