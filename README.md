@@ -148,6 +148,8 @@ inference, history, charts and alerts, is shared.
 - Status is never carried by color alone. Every state has an icon or a label
 - When a new version is out, a row at the bottom of the popover links to its release page. It
   only tells you; downloading and installing stay in your hands
+- The bottom of the popover shows the version and the commit it was built from, e.g.
+  `v2.4 (28943ab)`
 
 ### Languages
 - English, Simplified Chinese and Traditional Chinese, switchable without restarting
@@ -319,7 +321,7 @@ active account. Saved accounts make switching quick instead.
 
 ```bash
 ./build.sh                      # build CodaPace.app
-swift run CoreTests             # 510 unit tests
+swift run CoreTests             # 513 unit tests
 swift Scripts/make-icon.swift   # regenerate Resources/AppIcon.icns
 ```
 

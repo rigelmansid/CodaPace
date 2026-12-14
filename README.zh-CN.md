@@ -129,6 +129,7 @@ Anthropic 官方 API、Amazon Bedrock、Google Vertex AI，以及 LiteLLM、Open
 - 「额度不足」和「用得太快」两种提醒，按重置周期去重，60 秒一次的刷新不会变成 60 秒一条通知
 - 状态从不只靠颜色表达，每种状态都有图标或文字
 - 有新版本时，面板最下方出现一行提醒，点开是那一版的 Release 页面。只提醒，下载和安装由你自己来
+- 面板最下方显示当前版本和构建所在的提交，如 `v2.4 (28943ab)`
 
 ### 语言
 - 简体中文、繁体中文、English，切换不用重启
@@ -280,7 +281,7 @@ claude-relay-service 不公布每天几点重置。CodaPace 先假定是本地�
 
 ```bash
 ./build.sh                      # 构建 CodaPace.app
-swift run CoreTests             # 510 个单元测试
+swift run CoreTests             # 513 个单元测试
 swift Scripts/make-icon.swift   # 重新生成 Resources/AppIcon.icns
 ```
 

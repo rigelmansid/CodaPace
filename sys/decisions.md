@@ -131,3 +131,11 @@
 - 选择：B。三份用 `git mv` 移到 `sys/`；`log.md`、两份 backlog、`images/` 留在 `docs/`。
 - 理由：用户同意 `/adopt` 的迁移方案；位置统一后，各命令不必再兼容旧位置。
 - 影响：AGENTS.md 开头的文档索引、`docs/log.md` 开头、project-notes 的文件表改指 `sys/`。源码注释和 AGENTS.md 正文引用这三份时只写文件名或「project-notes §n」，不带目录，以后再搬不用改代码（2026-12-06 /simplify 时补，agent 选择，同日用户确认）。本文件 D-1、D-6 里写的 `docs/...` 是当时的历史记录，不改。
+
+### D-12 面板底部显示版本和构建所在的提交（2026-12-14，用户决定）
+
+- 背景：界面上没有任何地方显示当前版本。本机常同时有正式版和 `build/` 的开发版，跑错了实例（坑 10）也看不出来。
+- 选项：位置 A 面板底部 / B 标题旁 / C 设置窗口；格式 A 只显示 `v2.4` / B `v2.4 (28943ab)`，有未提交改动时加 `-dirty`
+- 选择：位置 A、格式 B。提交号由 `build.sh` 写进 `build/` 那份 Info.plist 的 `CodaPaceBuildRevision`，仓库的 Info.plist 不动；读不到 git 就不写，只显示版本号。
+- 理由：用户按建议拍板。底部每次打开都看得到，不另占一行；提交号能分清开发版和正式版。不用 `git describe`（发版时 tag 晚于构建），不写进 `CFBundleVersion`（要求点分整数）。
+- 影响：AGENTS.md 发版第 1 步改为版本键先提交、工作区干净再构建。版本号仍只以 Info.plist 为准，`BuildIdentity` 是唯一的读取处（OPT-039）。

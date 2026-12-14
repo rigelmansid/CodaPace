@@ -701,12 +701,21 @@ struct PopoverView: View {
         .buttonStyle(.plain)
     }
 
+    /// 「更新于 12:34:56 · v2.4 (28943ab)」。版本跟在后面,每次打开都看得到、不另占一行(OPT-039、D-12)。
+    /// 还没拿到快照时只有版本,版本读不出时只有时间
+    private var footerNote: String? {
+        let parts = [service.snapshot.map { l10n.f(.updatedAt, Fmt.time($0.fetchedAt)) },
+                     UpdateChecker.installed?.label].compactMap { $0 }
+        return parts.isEmpty ? nil : parts.joined(separator: " · ")
+    }
+
     private var footer: some View {
         HStack {
-            if let snapshot = service.snapshot {
-                Text(l10n.f(.updatedAt, Fmt.time(snapshot.fetchedAt)))
+            if let note = footerNote {
+                Text(note)
                     .font(.system(size: 10))
                     .foregroundStyle(.secondary)
+                    .lineLimit(1)
             }
             Spacer()
             Button(l10n.t(.quit)) { NSApplication.shared.terminate(nil) }

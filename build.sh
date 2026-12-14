@@ -18,6 +18,24 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 echo "▸ 写入 Info.plist…"
 cp "$DIR/Info.plist" "$APP/Contents/Info.plist"
 
+# 把构建所在的提交写进 build/ 这一份 Info.plist,面板底部显示成 `v2.4 (28943ab)`(OPT-039、D-12)。
+# 仓库里的 Info.plist 不动。键名和 Sources/Core/ReleaseVersion.swift 的 `revisionInfoKey` 一致。
+#
+# 工作区有任何改动就加 `-dirty`,未跟踪的文件也算 —— 源文件是下面用 find 收的,新文件照样编进去。
+# 不是 git 仓库(从源码包构建)就不写,界面只显示版本号,不编一个出来。
+# 不用 `git describe`:发版时 tag 在构建之后才建,构建时只能拿到上一个 tag。
+if HEAD_SHORT="$(git -C "$DIR" rev-parse --short HEAD 2>/dev/null)" \
+   && TREE_STATUS="$(git -C "$DIR" status --porcelain 2>/dev/null)"; then
+  REVISION="$HEAD_SHORT"
+  if [ -n "$TREE_STATUS" ]; then
+    REVISION="$REVISION-dirty"
+  fi
+  /usr/libexec/PlistBuddy -c "Add :CodaPaceBuildRevision string $REVISION" "$APP/Contents/Info.plist"
+  echo "  构建标识:$REVISION"
+else
+  echo "  ⚠︎ 读不到 git 提交,不写构建标识(界面只显示版本号)"
+fi
+
 # 图标由 Scripts/make-icon.swift 生成,不在每次构建时重跑(渲染 10 个尺寸要几秒)
 if [ -f "$DIR/Resources/AppIcon.icns" ]; then
   echo "▸ 拷贝应用图标…"

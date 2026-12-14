@@ -24,6 +24,9 @@ final class UpdateChecker: ObservableObject {
     private static let latestReleaseAPI =
         URL(string: "https://api.github.com/repos/rigelmansid/CodaPace/releases/latest")!
 
+    /// 本机这一份构建。面板底部显示它，更新检查拿它比 —— 同一个值，Info.plist 只读一处（OPT-039）
+    static let installed = BuildIdentity(infoDictionary: Bundle.main.infoDictionary ?? [:])
+
     /// 比本机新的那个版本；没有新版、或还没查成功时为 nil
     @Published private(set) var available: ReleaseVersion?
 
@@ -39,8 +42,7 @@ final class UpdateChecker: ObservableObject {
     }
 
     func check() async {
-        guard let installedText = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String,
-              let installed = ReleaseVersion(installedText) else { return }
+        guard let installed = Self.installed?.version else { return }
 
         var request = URLRequest(url: Self.latestReleaseAPI)
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
