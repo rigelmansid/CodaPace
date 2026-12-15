@@ -50,7 +50,7 @@
 - [x] OPT-036 · P2 · 夏令时附近返回错误的日 / 周周期 —— 已修复
 - [x] OPT-037 · P3 · 系统时钟回拨时漏记 token —— 已修复
 - [x] OPT-038 · P3 · 测试不回收临时库；漏登记没有自动核对 —— 已修复
-- [x] OPT-039 · P3 · 界面上看不到当前版本，分不清开发版和正式版（用户提出）—— 已完成（排版待实机确认）
+- [x] OPT-039 · P3 · 界面上看不到当前版本（用户提出）—— 已完成（排版待实机确认）
 
 ## OPT-001：切换账户时，旧请求污染新账户历史
 
@@ -1124,32 +1124,24 @@ Foundation 的这个行为记在坑 14。
 
 **反向验证**：删一行登记、把另一行的名字抄错 → 该例变红，几个名字都点出来。还原后全绿。
 
-## OPT-039：界面上看不到当前版本，分不清开发版和正式版
+## OPT-039：界面上看不到当前版本
 
 - **优先级：** P3
 - **来源：** 用户 2026-12-14 提出，不属于审查。
-- **位置：** [ReleaseVersion.swift](../Sources/Core/ReleaseVersion.swift)、[UpdateChecker.swift](../Sources/App/UpdateChecker.swift)、[PopoverView.swift](../Sources/App/PopoverView.swift)、[build.sh](../build.sh)
+- **位置：** [UpdateChecker.swift](../Sources/App/UpdateChecker.swift)、[PopoverView.swift](../Sources/App/PopoverView.swift)
 
-**问题与影响：** 版本号只写在 Info.plist 里，只有更新检查读它，界面上没有任何地方显示。本机常同时有 `/Applications` 的正式版和 `build/` 的开发版，`open` 还可能只激活了旧实例（坑 10），跑的是哪一份看不出来；实机验证时也没法确认看的是不是新构建。
+**问题与影响：** 版本号只写在 Info.plist 里，只有更新检查读它，界面上没有任何地方显示。
 
-**修复记录（已完成，2026-12-14）**
+**修复记录（已完成，2026-12-15）**
 
-- 位置和格式由用户定（D-12）：面板底部「更新于 12:34:56 · v2.4 (28943ab)」，有未提交改动时是 `28943ab-dirty`。还没拿到快照时只显示版本。`v2.4` 三种语言写法一样，不进本地化表。
-- `build.sh` 拷完 Info.plist、签名之前，把 `git rev-parse --short HEAD` 写进 `build/` 那份的 `CodaPaceBuildRevision` 键；`git status --porcelain` 非空就加 `-dirty`，未跟踪的文件也算 —— 源文件是 `find` 收的，新文件照样编进去。读不到 git 就不写这个键。
-- Core 新增 `BuildIdentity`，放在 `ReleaseVersion.swift`，不另开文件：从 Info.plist 字典读版本和提交号，给出显示文字。版本号读不出就整个是 nil —— 不显示，也不做更新检查，和原来一样。提交号是空串、空白或类型不对，都当成没有。`UpdateChecker.installed` 是 app 里唯一读 Info.plist 的地方，面板和更新检查共用（不变量 5）。
-- 发版流程跟着改：版本键先提交、工作区干净再构建，否则正式版也显示 `-dirty`（AGENTS.md「发版」第 1 步）。
+- 面板底部显示「更新于 12:34:56 · v2.4」，还没拿到快照时只显示版本（D-13）。`v2.4` 三种语言写法一样，不进本地化表。
+- `UpdateChecker.installed` 是 app 里唯一读 Info.plist 版本的地方，面板和更新检查共用（不变量 5）。读不出或解析不了就是 nil：不显示，也不做更新检查，和原来一样。
+- 经过：第一版（`6238440`，D-12）还带构建所在的提交，如 `v2.4 (28943ab)`，有未提交改动时加 `-dirty`，提交号由 `build.sh` 写进构建出的 Info.plist。用户装上后决定只显示版本（D-13），提交号连同 `build.sh` 的写入、`BuildIdentity` 和 3 例测试一起删掉，发版第 1 步恢复原样。
 
 **未做：**
 
-- 不用 `git describe`：发版时 tag 在构建之后才建，构建时只能拿到上一个 tag，会显示成 `v2.3-N-g…`。
-- 不写进 `CFBundleVersion`：苹果要求它是点分整数。
-- 正式版不省掉提交号：它和 Release 的 tag 指向同一个提交，留着可以核对。
-- 版本文字不能点、不能选中复制：报问题时截图或照着念就够了，需要时再加。
+- 界面上不区分开发版和正式版：用户决定（D-13）。本机同时有两份时，跑的是哪一份仍按坑 10 的办法确认。
 
-新增 3 例：版本加提交号（`-dirty` 原样保留，版本号自带 `v` 不重复）；没有提交号只显示版本（缺键、空串、空白、类型不对）；版本号读不出整个为 nil（空字典、只有提交号、`dev`、数字类型）。
+没有新增测试：显示的文字只是在 `ReleaseVersion.text` 前加 `v`，去掉前缀 `v` 已有用例（`testLeadingVIsStrippedForDisplay`）。
 
-**反向验证**：去掉空串判断、去掉去空白、版本读不出时兜底成 `0`、显示文字丢掉提交号，四处各让对应的 1 例变红，其余全绿。还原后全绿。
-
-**构建验证**：`./build.sh` 输出「构建标识:28943ab-dirty」，`build/` 的 Info.plist 里有这个键，签名校验通过，仓库的 Info.plist 没变；`GIT_DIR=/nonexistent ./build.sh` 走回退，不写这个键。
-
-**验证缺口**：面板底部的排版没实机看（字号、英文下会不会被截断）。工作区干净时不带 `-dirty`，只核对了 `git status` 里只有本次改的源文件，没在干净的工作区实际构建一次。
+**验证缺口**：面板底部的排版没实机看（字号、英文下会不会被截断）。

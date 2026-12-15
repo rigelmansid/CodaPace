@@ -733,8 +733,5 @@ let allSuites: [TestSuite] = [
         ("testComponentsCompareAsIntegersNotText", { ReleaseVersionTests().testComponentsCompareAsIntegersNotText() }),
         ("testMissingTrailingComponentsCountAsZero", { ReleaseVersionTests().testMissingTrailingComponentsCountAsZero() }),
         ("testHigherMajorWinsRegardlessOfMinor", { ReleaseVersionTests().testHigherMajorWinsRegardlessOfMinor() }),
-        ("testBuildLabelShowsVersionAndRevision", { ReleaseVersionTests().testBuildLabelShowsVersionAndRevision() }),
-        ("testBuildLabelWithoutRevisionShowsVersionOnly", { ReleaseVersionTests().testBuildLabelWithoutRevisionShowsVersionOnly() }),
-        ("testBuildIdentityNeedsAReadableVersion", { ReleaseVersionTests().testBuildIdentityNeedsAReadableVersion() }),
     ]),
 ]

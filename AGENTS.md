@@ -31,7 +31,7 @@ arm64，`-target arm64-apple-macos13.0`；源码按 `-swift-version 5` 编，不
 ## 命令
 
 ```bash
-swift run CoreTests    # 513 例，应全绿。改 Core 或测试后必跑
+swift run CoreTests    # 510 例，应全绿。改 Core 或测试后必跑
 ./build.sh             # 构建 build/CodaPace.app（ad-hoc 签名）
 ```
 
@@ -49,8 +49,7 @@ swiftc -typecheck -swift-version 5 -target arm64-apple-macos13.0 \
 - 测试数写在 4 处：本文件、project-notes 的实测基线、`README.md`、`README.zh-CN.md`。
   加用例时一起改。
 - 界面外观（菜单栏图标、配色、图表）没有自动化验收，只能构建后实机看。app 已在运行时
-  `open` 只会激活旧实例（坑 10）；面板底部的提交号和 `./build.sh` 输出的构建标识对得上，
-  才是新构建（D-12）：
+  `open` 只会激活旧实例（坑 10）：
 
   ```bash
   pkill -f "CodaPace.app/Contents/MacOS/CodaPace"; sleep 1; open build/CodaPace.app
@@ -139,8 +138,7 @@ swiftc -typecheck -swift-version 5 -target arm64-apple-macos13.0 \
 
 只在用户明确要求时进行，每一步对外操作都要用户同意。
 
-1. 改 `Info.plist` 两个版本键并提交 → 跑测试 → 退出开发版、`./build.sh`。构建时工作区必须
-   干净：`build.sh` 输出的构建标识带 `-dirty` 就不能发，否则正式版面板上也带着它（D-12）。
+1. 改 `Info.plist` 两个版本键 → 跑测试 → 退出开发版、`./build.sh`。
 2. `ditto -c -k --keepParent build/CodaPace.app build/CodaPace-arm64.zip`（附件名固定，
    README 的安装命令靠它）。
 3. `gh release create vX.Y build/CodaPace-arm64.zip --target main --notes-file …`，说明照以往的

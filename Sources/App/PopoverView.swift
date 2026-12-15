@@ -701,11 +701,11 @@ struct PopoverView: View {
         .buttonStyle(.plain)
     }
 
-    /// 「更新于 12:34:56 · v2.4 (28943ab)」。版本跟在后面,每次打开都看得到、不另占一行(OPT-039、D-12)。
-    /// 还没拿到快照时只有版本,版本读不出时只有时间
+    /// 「更新于 12:34:56 · v2.4」。版本跟在后面,每次打开都看得到、不另占一行(OPT-039、D-13)。
+    /// 还没拿到快照时只有版本,版本读不出时只有时间。`v2.4` 三种语言写法一样,不进本地化表
     private var footerNote: String? {
         let parts = [service.snapshot.map { l10n.f(.updatedAt, Fmt.time($0.fetchedAt)) },
-                     UpdateChecker.installed?.label].compactMap { $0 }
+                     UpdateChecker.installed.map { "v\($0.text)" }].compactMap { $0 }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 
